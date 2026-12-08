@@ -12,6 +12,15 @@ async def on_ready():
     print(f"機器人已登入：{bot.user}")
     try:
         synced = await bot.tree.sync()
+        print(f"已成功同步 {len(synced)} 個指令")
+    except Exception as e:
+        print(f"同步指令失敗：{e}")
+
+@bot.event
+async def on_ready():
+    print(f"機器人已登入：{bot.user}")
+    try:
+        synced = await bot.tree.sync()
         print(f"已同步 {len(synced)} 個指令")
     except Exception as e:
         print(f"同步指令失敗：{e}")
