@@ -45,3 +45,4 @@ if TOKEN:
     bot.run(TOKEN)
 else:
     print("錯誤：找不到 DISCORD_TOKEN 環境變數")
+
