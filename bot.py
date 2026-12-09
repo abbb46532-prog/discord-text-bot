@@ -31,7 +31,7 @@ async def meow_meow(interaction: discord.Interaction):
 async def meow_meow_meow(interaction: discord.Interaction):
     await interaction.response.send_message("喵喵喵")
 
-# 指令四：say -> 自訂文字
+# 指令四：自訂文字回傳
 @bot.tree.command(name="say", description="自訂")
 async def say(interaction: discord.Interaction, text: str):
     await interaction.response.send_message(text)
