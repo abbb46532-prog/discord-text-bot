@@ -16,23 +16,23 @@ async def on_ready():
     except Exception as e:
         print(f"同步指令失敗：{e}")
 
-# 指令一：喵1 -> 回傳「喵」
-@bot.tree.command(name="喵", description="喵1指令")
-async def miao1(interaction: discord.Interaction):
+# 指令一：meow -> 回傳「喵」
+@bot.tree.command(name="meow", description="喵")
+async def meow(interaction: discord.Interaction):
     await interaction.response.send_message("喵")
 
-# 指令二：喵2 -> 回傳「喵喵」
-@bot.tree.command(name="喵喵", description="喵2指令")
-async def miao2(interaction: discord.Interaction):
+# 指令二：meow_meow -> 回傳「喵喵」
+@bot.tree.command(name="meow_meow", description="喵喵")
+async def meow_meow(interaction: discord.Interaction):
     await interaction.response.send_message("喵喵")
 
-# 指令三：喵3 -> 回傳「喵喵喵」
-@bot.tree.command(name="喵喵喵", description="喵3指令")
-async def miao3(interaction: discord.Interaction):
+# 指令三：meow_meow_meow -> 回傳「喵喵喵」
+@bot.tree.command(name="meow_meow_meow", description="喵喵喵")
+async def meow_meow_meow(interaction: discord.Interaction):
     await interaction.response.send_message("喵喵喵")
 
 # 指令四：自訂文字回傳
-@bot.tree.command(name="自訂", description="讓機器人說出你輸入的自訂文字")
+@bot.tree.command(name="say", description="自訂")
 async def say(interaction: discord.Interaction, text: str):
     await interaction.response.send_message(text)
 
