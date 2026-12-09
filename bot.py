@@ -16,28 +16,26 @@ async def on_ready():
     except Exception as e:
         print(f"同步指令失敗：{e}")
 
-# 指令一：meow -> 回傳「喵」 (設定為私人隱藏訊息)
-@bot.tree.command(name="meow", description="喵")
+# 用 name_localizations 讓 Discord 介面上顯示中文指令名稱
+@bot.tree.command(name="meow", description="回傳 喵", name_localizations={discord.Locale.traditional_chinese: "喵"})
 async def meow(interaction: discord.Interaction):
-    await interaction.response.send_message("喵", ephemeral=True)
+    await interaction.response.send_message("喵")
 
-# 指令二：meow_meow -> 回傳「喵喵」 (設定為私人隱藏訊息)
-@bot.tree.command(name="meow_meow", description="喵喵")
+@bot.tree.command(name="meow-meow", description="回傳 喵喵", name_localizations={discord.Locale.traditional_chinese: "喵喵"})
 async def meow_meow(interaction: discord.Interaction):
-    await interaction.response.send_message("喵喵", ephemeral=True)
+    await interaction.response.send_message("喵喵")
 
-# 指令三：meow_meow_meow -> 回傳「喵喵喵」 (設定為私人隱藏訊息)
-@bot.tree.command(name="meow_meow_meow", description="喵喵喵")
+@bot.tree.command(name="meow-meow-meow", description="回傳 喵喵喵", name_localizations={discord.Locale.traditional_chinese: "喵喵喵"})
 async def meow_meow_meow(interaction: discord.Interaction):
-    await interaction.response.send_message("喵喵喵", ephemeral=True)
+    await interaction.response.send_message("喵喵喵")
 
-# 指令四：say -> 自訂文字 (設定為私人隱藏訊息)
-@bot.tree.command(name="say", description="自訂")
+@bot.tree.command(name="say", description="自訂文字", name_localizations={discord.Locale.traditional_chinese: "自訂"})
 async def say(interaction: discord.Interaction, text: str):
-    await interaction.response.send_message(text, ephemeral=True)
+    await interaction.response.send_message(text)
 
 TOKEN = os.getenv("DISCORD_TOKEN")
 if TOKEN:
     bot.run(TOKEN)
 else:
     print("錯誤：找不到 DISCORD_TOKEN 環境變數")
+    
